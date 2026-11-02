@@ -163,3 +163,5 @@ def generate_sine_wave(freq_hz: float = 440.0, duration_ms: int = 200, sample_ra
     envelope = np.sin(np.pi * np.linspace(0, 1, num_samples))
     wave = 0.5 * envelope * np.sin(2 * np.pi * freq_hz * t)
     return float32_to_pcm16(wave)
+
+# Audio PCM helpers v2
