@@ -53,3 +53,5 @@ class SafetyGuardrails:
         """Verify session hasn't exceeded the maximum allowed call duration."""
         elapsed = time.time() - session_start_time
         return elapsed < settings.MAX_CALL_DURATION_S
+
+# Guardrails safety filter v2
