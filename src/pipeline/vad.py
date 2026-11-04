@@ -146,3 +146,5 @@ class SileroVAD:
 def create_vad(threshold: float = 0.45, sample_rate: int = 16000):
     """Factory creating VAD instance."""
     return SileroVAD(threshold=threshold, sample_rate=sample_rate)
+
+# Energy-threshold VAD init
