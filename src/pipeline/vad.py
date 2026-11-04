@@ -148,3 +148,5 @@ def create_vad(threshold: float = 0.45, sample_rate: int = 16000):
     return SileroVAD(threshold=threshold, sample_rate=sample_rate)
 
 # Energy-threshold VAD init
+
+# Adaptive calibration loop
