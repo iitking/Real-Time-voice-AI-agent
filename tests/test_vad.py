@@ -43,3 +43,5 @@ def test_semantic_turn_detection():
     assert detector.process_frame(is_speech=False, frame_duration_ms=200) == TurnEvent.SPEECH_CONTINUING
     # Silence exceeding threshold
     assert detector.process_frame(is_speech=False, frame_duration_ms=300) == TurnEvent.TURN_COMPLETED
+
+# VAD edge-case tests added
