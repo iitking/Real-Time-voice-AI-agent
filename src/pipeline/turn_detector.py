@@ -130,3 +130,5 @@ class TurnDetector:
             else:
                 self.total_speech_duration_ms = max(0.0, self.total_speech_duration_ms - frame_duration_ms)
                 return TurnEvent.IDLE
+
+# Semantic turn detector v2
