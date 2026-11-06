@@ -40,3 +40,5 @@ async def end_call(reason: str = "Conversation completed") -> dict:
         "reason": reason,
         "spoken_goodbye": "Thank you for contacting Apex Health Clinic. Have a great day! Goodbye."
     }
+
+# System tools v2
