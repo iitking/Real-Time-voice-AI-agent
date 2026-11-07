@@ -66,3 +66,5 @@ async def create_support_ticket(patient_name: str, issue: str) -> dict:
         "status": "logged",
         "spoken_confirmation": f"I have logged a request for {patient_name} with ticket ID {ticket_id}. Our team will contact you."
     }
+
+# CRM tools v2
