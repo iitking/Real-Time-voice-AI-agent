@@ -39,3 +39,5 @@ class BaseSTT(ABC):
     async def disconnect(self):
         """Close STT session and release resources."""
         pass
+
+# STT base v2
