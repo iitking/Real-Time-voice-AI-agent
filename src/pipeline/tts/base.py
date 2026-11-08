@@ -27,3 +27,5 @@ class BaseTTS(ABC):
     ) -> AsyncGenerator[AudioChunkEvent, None]:
         """Stream synthesized PCM16 audio chunks for the given text fragment."""
         pass
+
+# TTS base v2
