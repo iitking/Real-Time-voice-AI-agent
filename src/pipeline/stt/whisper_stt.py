@@ -67,3 +67,5 @@ class WhisperSTT(BaseSTT):
     async def disconnect(self):
         self._closed = True
         self.buffer.clear()
+
+# Whisper STT batching
