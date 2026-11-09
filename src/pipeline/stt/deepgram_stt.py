@@ -144,3 +144,5 @@ class DeepgramSTT(BaseSTT):
                 pass
             self.ws = None
         logger.debug("Deepgram STT disconnected.")
+
+# Deepgram WebSocket reconnect logic
