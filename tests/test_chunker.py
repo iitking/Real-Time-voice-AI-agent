@@ -42,3 +42,5 @@ def test_chunker_abbreviation_preservation():
     assert len(chunks) == 2
     assert "Dr. Sharma at 3.5 p.m. tomorrow." in chunks[0]
     assert "He will examine you." in chunks[1]
+
+# Hindi purna-viram edge case
