@@ -113,3 +113,5 @@ class SentenceChunker:
             yield chunk
 
 # SentenceChunker streaming mode
+
+# Abbreviation regex fix
