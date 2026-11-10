@@ -111,3 +111,5 @@ class SentenceChunker:
                 yield chunk
         for chunk in self.flush():
             yield chunk
+
+# SentenceChunker streaming mode
