@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     PIPELINE_MODE: Literal["cascade", "s2s"] = "cascade"
 
     # STT Settings
-    STT_PROVIDER: Literal["deepgram", "whisper", "mock"] = "mock"
+    STT_PROVIDER: Literal["deepgram", "whisper", "mock"] = "deepgram"
     DEEPGRAM_API_KEY: str = Field(default="", description="Deepgram API key for streaming STT")
     DEEPGRAM_MODEL: str = "nova-2"
     DEEPGRAM_LANGUAGE: str = "en-US"
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     DEEPGRAM_ENDPOINTING_MS: int = 300
 
     # LLM Settings
-    LLM_PROVIDER: Literal["openai", "groq", "ollama", "mock"] = "mock"
+    LLM_PROVIDER: Literal["openai", "groq", "ollama", "mock"] = "openai"
     OPENAI_API_KEY: str = Field(default="", description="OpenAI or OpenAI-compatible API key")
     OPENAI_BASE_URL: str | None = None
     OPENAI_MODEL: str = "gpt-4o-mini"
@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     VOICE_SYSTEM_PROMPT_VARIANT: str = "receptionist"
 
     # TTS Settings
-    TTS_PROVIDER: Literal["edge_tts", "elevenlabs", "cartesia", "openai", "mock"] = "mock"
+    TTS_PROVIDER: Literal["edge_tts", "elevenlabs", "cartesia", "openai", "mock"] = "edge_tts"
     ELEVENLABS_API_KEY: str = Field(default="", description="ElevenLabs API key")
     ELEVENLABS_VOICE_ID: str = "21m00Tcm4TlvDq8ikWAM"  # Rachel / default voice
     ELEVENLABS_MODEL_ID: str = "eleven_turbo_v2_5"

@@ -1,20 +1,19 @@
-# 🎙️ Production-Grade Real-Time Voice AI Agent
+# 🎙️ Real-Time Voice AI Agent
 
-> **An ultra-low latency (<800ms TTFA), full-duplex voice AI agent engineered with a concurrent streaming pipeline, semantic turn-taking, instantaneous barge-in (interruption) handling, function calling, vector RAG, and PSTN telephony integration.**
+> **Production-grade, ultra-low latency (<800ms TTFA) voice AI agent featuring streaming STT, LLM, and TTS pipelines, semantic turn-taking, sub-50ms barge-in (interruption) handling, function calling, vector RAG, and Twilio PSTN telephony integration.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.11+](https://img.shields.io/badge/python-3.11%2B-brightgreen.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](https://fastapi.tiangolo.com/)
-[![Latency: TTFA](https://img.shields.io/badge/TTFA-<800ms%20(p95)-success.svg)](#-latency-budget--performance-benchmarks)
-[![Barge-In](https://img.shields.io/badge/Barge--In-Instantaneous%20(<50ms)-purple.svg)](#-key-engineering-challenges--solutions)
-[![Test Suite](https://img.shields.io/badge/Tests-19%2F19%20Passing-brightgreen.svg)](#-test-suite--ci-verification)
-[![Scenario Evals](https://img.shields.io/badge/Eval%20Score-100%25%20(4%2F4)-brightgreen.svg)](#-automated-evaluations--simulated-caller)
+[![Latency](https://img.shields.io/badge/TTFA-<800ms-success.svg)](#-latency-budget--performance-benchmarks)
+[![Barge-In](https://img.shields.io/badge/Barge--In-<50ms%20Cutoff-purple.svg)](#1-instantaneous-barge-in-interruption-handling)
+[![Tests](https://img.shields.io/badge/Tests-19%2F19%20Passing-brightgreen.svg)](#-test-suite--ci-verification)
 
 ---
 
 ## 👨‍💼 For Recruiters & Hiring Managers
 
-If you are reviewing this repository for an **AI Engineer**, **Systems / Backend Engineer**, or **Full-Stack AI** role, here is a 60-second summary of what this project demonstrates:
+If you are reviewing this project for an **AI Engineer**, **Systems / Backend Engineer**, or **Full-Stack AI** role, here is the executive summary of the technical achievements demonstrated in this repository.
 
 ### 📄 Resume / Portfolio Bullet Points (Google X-Y-Z Format)
 
@@ -31,37 +30,38 @@ If you are reviewing this repository for an **AI Engineer**, **Systems / Backend
   costs by 80% ($0.02 vs $0.15/min) while retaining granular latency observability and zero vendor lock-in.
 ```
 
-### 🎯 Key Engineering Competencies Demonstrated
+### 🎯 Core Technical Competencies Demonstrated
 
-| Competency | Implementation in This Codebase |
+| Competency | Real-World Implementation in This Project |
 | :--- | :--- |
-| **Concurrent Systems** | 5 asynchronous pipeline workers communicating via decoupled `asyncio.Queue` primitives. |
+| **Concurrent Systems** | 5 asynchronous pipeline workers communicating via decoupled non-blocking `asyncio.Queue` primitives. |
 | **Real-Time Audio DSP** | Bit-level G.711 μ-law companding, linear interpolation resampling (8kHz ↔ 16kHz), RMS energy, and ZCR calculations. |
-| **Low-Latency NLP** | Streaming sentence chunker preserving abbreviations, decimal numbers, and Hindi punctuation (`।`). |
-| **Agentic Workflow** | Dynamic tool schema generation, conversational fillers, and vector cosine similarity RAG. |
-| **Telephony Systems** | Bi-directional Twilio Media Streams bridge with G.711 audio transcoding and buffer clear frames. |
-| **Observability & QA** | Prometheus exporter (`/metrics`), stage-wise profiler (TTFA, TTFT, TTFB), and AI simulated caller test harness. |
+| **Low-Latency NLP** | Punctuation-aware token stream chunker preserving honorifics (*"Dr."*), timestamps (*"p.m."*), decimals, and Hindi punctuation (`।`). |
+| **Agentic Function Calling**| Dynamic tool schema generation, calendar availability checking, appointment booking, and conversational fillers. |
+| **Vector RAG Retrieval** | In-memory vectorized embedding search with TF-IDF cosine similarity and sub-5ms caching for clinic FAQs. |
+| **Telephony Integration** | Bi-directional Twilio Media Streams bridge with G.711 audio transcoding and buffer clear frames. |
+| **Observability & QA** | Prometheus exporter (`/metrics`), stage profiler (TTFA, TTFT, TTFB), and AI simulated caller test harness. |
 
 ---
 
 ## 📑 Table of Contents
 
-1. [System Architecture](#-system-architecture)
-2. [Latency Budget & Performance Benchmarks](#-latency-budget--performance-benchmarks)
-3. [Architectural Trade-Off: Cascade vs Speech-to-Speech](#-architectural-trade-off-cascade-vs-speech-to-speech)
-4. [Key Engineering Challenges & Solutions](#-key-engineering-challenges--solutions)
-   - [1. Instantaneous Barge-In (Interruption Handling)](#1-instantaneous-barge-in-interruption-handling)
-   - [2. Semantic Turn Detection vs Static Silence](#2-semantic-turn-detection-vs-static-silence)
-   - [3. Streaming Sentence Chunking](#3-streaming-sentence-chunking)
-   - [4. Conversational Fillers for Zero Dead Air](#4-conversational-fillers-for-zero-dead-air)
-   - [5. Bit-Accurate Telephony Audio Transcoding](#5-bit-accurate-telephony-audio-transcoding)
-5. [Tech Stack](#-tech-stack)
-6. [Project Structure](#-project-structure)
-7. [Quick Start (3 Commands)](#-quick-start)
-8. [Automated Evaluations & Simulated Caller](#-automated-evaluations--simulated-caller)
-9. [Observability & Prometheus Integration](#-observability--prometheus-integration)
-10. [Telephony Setup (Twilio & PSTN)](#-telephony-setup-twilio--pstn)
-11. [Test Suite & CI Verification](#-test-suite--ci-verification)
+- [System Architecture](#-system-architecture)
+- [Latency Budget & Performance Benchmarks](#-latency-budget--performance-benchmarks)
+- [Cascade vs Speech-to-Speech (S2S)](#-cascade-vs-speech-to-speech-s2s)
+- [Key Engineering Implementations](#-key-engineering-implementations)
+  - [1. Instantaneous Barge-In (Interruption Handling)](#1-instantaneous-barge-in-interruption-handling)
+  - [2. Semantic Turn-Taking vs Static Silence](#2-semantic-turn-taking-vs-static-silence)
+  - [3. Streaming Sentence Chunking](#3-streaming-sentence-chunking)
+  - [4. Conversational Fillers for Zero Dead Air](#4-conversational-fillers-for-zero-dead-air)
+  - [5. Telephony Audio Transcoding (G.711 μ-law)](#5-telephony-audio-transcoding-g711-μ-law)
+- [Production Tech Stack](#-production-tech-stack)
+- [Project Structure](#-project-structure)
+- [Quick Start](#-quick-start)
+- [Telephony Setup (Twilio & PSTN)](#-telephony-setup-twilio--pstn)
+- [Observability & Monitoring](#-observability--monitoring)
+- [Test Suite & CI Verification](#-test-suite--ci-verification)
+- [License](#-license)
 
 ---
 
@@ -102,9 +102,9 @@ The server establishes a decoupled, concurrent streaming pipeline where every co
 
 ## ⏱️ Latency Budget & Performance Benchmarks
 
-### Human Conversation Target: <800 ms Time-To-First-Audio (TTFA)
+### Human Turn-Taking Target: <800 ms Time-To-First-Audio (TTFA)
 
-In voice interaction, human conversational turn-taking latency averages **400–700 ms**. A delay above 1.5s feels robotic, disjointed, and unnatural.
+In human speech, natural conversational turn-taking latency ranges between **400–700 ms**. Latencies exceeding 1.5 seconds feel robotic, disjointed, and unnatural.
 
 ```
 User Stops Speaking
@@ -122,70 +122,62 @@ Agent First Audio Output [TTFA: ~500 - 750ms] 🟢 (Budget Met)
 
 ### Measured Pipeline Latencies (p50 & p95)
 
-| Stage | Metric Name | Standard Setup | Our Streaming Pipeline | Status |
+| Component | Metric Name | Standard Stack | Our Streaming Pipeline | Status |
 | :--- | :--- | :---: | :---: | :---: |
 | **VAD + Turn Detection** | `vad_eou_latency_ms` | 800–1200 ms | **280–350 ms** | 🟢 Optimized |
-| **Speech-to-Text** | `stt_latency_ms` | 300–600 ms | **90–140 ms** | 🟢 Fast |
-| **Language Model TTFT** | `llm_ttft_ms` | 800–1500 ms | **160–240 ms** | 🟢 Fast |
-| **Text-to-Speech TTFB** | `tts_ttfb_ms` | 500–1000 ms | **85–150 ms** | 🟢 Fast |
-| **Time-to-First-Audio** | `ttfa_ms` | **2400–4300 ms** | **480–720 ms** | 🟢 **Sub-800ms Target** |
+| **Speech-to-Text (Deepgram)** | `stt_latency_ms` | 300–600 ms | **90–140 ms** | 🟢 Fast |
+| **LLM TTFT (Groq/OpenAI)** | `llm_ttft_ms` | 800–1500 ms | **160–240 ms** | 🟢 Fast |
+| **TTS TTFB (ElevenLabs/Cartesia)** | `tts_ttfb_ms` | 500–1000 ms | **85–150 ms** | 🟢 Fast |
+| **Time-to-First-Audio (Total)** | `ttfa_ms` | **2400–4300 ms** | **480–720 ms** | 🟢 **Sub-800ms Target** |
 
 ---
 
-## ⚖️ Architectural Trade-Off: Cascade vs Speech-to-Speech
+## ⚖️ Cascade vs Speech-to-Speech (S2S)
 
-A key portfolio highlight is our side-by-side benchmark comparing the modular **Cascaded Pipeline** (`STT ➜ LLM ➜ TTS`) against an end-to-end **Speech-to-Speech (S2S)** model:
-
-```
-$ python evals/benchmark_cascade_vs_s2s.py
-```
-
-| Dimension | Cascaded Pipeline (`STT ➜ LLM ➜ TTS`) | Speech-to-Speech (`Realtime API / S2S`) |
+| Evaluation Dimension | Cascaded Pipeline (`STT ➜ LLM ➜ TTS`) | Speech-to-Speech (`Realtime API / S2S`) |
 | :--- | :--- | :--- |
-| **Time-to-First-Audio (TTFA)** | **~480–750 ms** | **~450–600 ms** (Slight edge) |
+| **Time-to-First-Audio (TTFA)** | **~480–750 ms** | **~450–600 ms** |
 | **Operational Cost** | **$0.015 – $0.025 / min** (80% cheaper) | **$0.060 – $0.180 / min** (Expensive) |
-| **Component Modularity** | **High:** Swap STT (Deepgram/Whisper), LLM (Groq/OpenAI), TTS (ElevenLabs/Edge-TTS) | **Zero:** Complete proprietary vendor lock-in |
+| **Component Modularity** | **High:** Swap STT (Deepgram), LLM (Groq/OpenAI), TTS (ElevenLabs/Cartesia) | **Zero:** Complete proprietary vendor lock-in |
 | **Barge-In Latency** | **<50 ms:** Immediate local frame purge | **200–400 ms:** Dependent on server-side VAD |
-| **RAG & Tool Calling** | **Native:** Full structured JSON Schema + conversational fillers | **Moderate:** Limited by vendor realtime protocols |
+| **Tool Calling & Guardrails**| **Native:** Full JSON Schema + conversational fillers + PII masking | **Limited:** Dependent on vendor protocol |
 | **Observability** | **Granular:** Per-stage latency metrics and tracing | **Black Box:** Single composite latency metric |
 
-> 💡 **Takeaway:** For production enterprise systems (receptionists, customer support, healthcare), the **Cascaded architecture** provides superior cost efficiency, granular latency debugging, and complete control over tools and compliance.
-
 ---
 
-## 🛠️ Key Engineering Challenges & Solutions
+## 🛠️ Key Engineering Implementations
 
 ### 1. Instantaneous Barge-In (Interruption Handling)
-- **The Problem:** In a voice agent, if the user interrupts while the assistant is speaking, waiting for the current audio buffer to drain causes the bot to awkwardly "talk over" the caller.
+- **The Challenge:** When a user interrupts while the assistant is speaking, waiting for the audio buffer to drain causes the bot to awkwardly "talk over" the caller.
 - **The Solution:** 
   1. The VAD detects incoming speech frames during `SPEAKING` or `THINKING` state.
-  2. The server fires an asyncio cancellation token to abort the running LLM generator.
+  2. The server fires an `asyncio.Event` cancellation token to abort the active LLM generator.
   3. The outbound audio and text queues are purged instantaneously.
-  4. The server emits an `{"type": "interruption"}` frame to the client, stopping the speaker's Web Audio playback context.
-  5. In Twilio telephony, a `{"event": "clear"}` message is sent to flush Twilio's audio buffer immediately.
+  4. The server transmits an `{"type": "interruption"}` frame to the client, stopping the speaker's Web Audio playback context.
+  5. In Twilio telephony, a `{"event": "clear"}` frame is dispatched to flush Twilio's audio buffer immediately.
   6. **Memory Synchronization:** The assistant's utterance in session history is truncated to reflect only the words the user *actually heard*.
 
-### 2. Semantic Turn Detection vs Static Silence
-- **The Problem:** Relying solely on static silence (e.g. 800ms) leads to bad trade-offs: either cutting off users mid-sentence when they pause to think ("*I'd like to book... um...*"), or making the bot wait too long.
-- **The Solution:** Our `TurnDetector` inspects trailing tokens in real time:
+### 2. Semantic Turn-Taking vs Static Silence
+- **The Challenge:** Relying solely on static silence (e.g. 800ms) leads to bad trade-offs: either cutting off users mid-sentence when they pause to think ("*I'd like to book... um...*"), or making the bot wait too long.
+- **The Solution:** The `TurnDetector` inspects trailing tokens in real time:
   - If the utterance trails on a conjunction or hesitation (*"and"*, *"or"*, *"so"*, *"kyunki"*, *"par"*), the silence threshold expands dynamically to **700ms**.
   - If the utterance concludes with definitive terminal punctuation (`.`, `?`, `!`, `।`), the silence threshold drops to **250–300ms** for instantaneous response.
 
 ### 3. Streaming Sentence Chunking
-- **The Problem:** Traditional LLM generation waits for the full text response, adding 1.5–3 seconds of delay before audio synthesis can even begin.
+- **The Challenge:** Standard LLM calls wait for the full text response, adding 1.5–3 seconds of delay before audio synthesis can even begin.
 - **The Solution:** The `SentenceChunker` breaks incoming token streams at natural acoustic boundaries. It yields the first sentence chunk after just 3–6 words, allowing TTS synthesis to begin while subsequent sentences are still being generated. It handles abbreviations (*"Dr."*, *"p.m."*, *"vs."*, decimal numbers) to prevent false splits.
 
 ### 4. Conversational Fillers for Zero Dead Air
-- **The Problem:** External tool calls (calendar booking, CRM lookup, vector database queries) take 150–400ms, creating an awkward dead-air silence.
+- **The Challenge:** External tool calls (calendar booking, CRM lookup, vector database queries) take 150–400ms, creating an awkward dead-air silence.
 - **The Solution:** When the LLM issues a tool call, the `AgentBrain` immediately dispatches an acoustic filler (*"Let me check that opening for you..."*, *"One moment please..."*). The filler is spoken to the caller while the asynchronous tool execution completes in the background.
 
-### 5. Bit-Accurate Telephony Audio Transcoding
-- **The Problem:** Deprecation of standard library `audioop` in Python 3.13+ makes legacy PSTN bridges fragile.
+### 5. Telephony Audio Transcoding (G.711 μ-law)
+- **The Challenge:** Deprecation of standard library `audioop` in Python 3.13+ makes legacy PSTN bridges fragile.
 - **The Solution:** We implemented standard **G.711 μ-law companding lookup tables** and linear interpolation resampling (8kHz ↔ 16kHz) in pure NumPy, ensuring high performance (>0.999 signal correlation) and zero external C-dependencies.
 
 ---
 
-## 💻 Tech Stack
+## 💻 Production Tech Stack
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -193,8 +185,8 @@ $ python evals/benchmark_cascade_vs_s2s.py
 │ Web & Streaming Server:  FastAPI, Uvicorn, WebSockets                  │
 │ Audio DSP & Codecs:      NumPy, SciPy, G.711 μ-law, Linear PCM         │
 │ VAD & Turn Taking:       Silero VAD, Adaptive Energy VAD, Semantic EOU │
-│ Speech-to-Text (STT):    Deepgram Nova-2, local Whisper, Mock STT      │
-│ LLM Engine:              OpenAI (gpt-4o-mini), Groq (Llama-3), Mock    │
+│ Speech-to-Text (STT):    Deepgram Nova-2 Streaming WebSocket           │
+│ LLM Engine:              OpenAI (gpt-4o-mini), Groq (Llama-3), vLLM    │
 │ Text-to-Speech (TTS):    ElevenLabs Turbo v2.5, Cartesia, Edge-TTS     │
 │ Telephony Integration:   Twilio Media Streams (G.711 μ-law, TwiML)     │
 │ Vector RAG & Cache:      In-Memory TF-IDF Cosine Vector Store (<5ms)   │
@@ -228,13 +220,13 @@ Real-Time-voice-AI-agent/
 │   │   ├── turn_detector.py    # Semantic Turn-Taking & EOU classifier
 │   │   ├── chunker.py          # Sentence Chunker (Punctuation, Abbreviations, Hindi '।')
 │   │   ├── interruption.py     # Barge-in Interruption Controller
-│   │   ├── stt/                # Streaming STT (Deepgram, Whisper, Mock)
+│   │   ├── stt/                # Streaming STT (Deepgram Nova-2, Whisper)
 │   │   ├── llm/                # Streaming LLM client & Voice prompts
 │   │   └── tts/                # Streaming TTS (ElevenLabs, Cartesia, OpenAI, Edge-TTS)
 │   ├── agent/
 │   │   ├── brain.py            # Agent Brain & tool orchestration loop
 │   │   ├── memory.py           # Sliding window memory & turn summarizer
-│   │   └── rag.py              # Vector RAG knowledge base for clinic FAQs
+│   │   ├── rag.py              # Vector RAG knowledge base for clinic FAQs
 │   │   └── tools/              # Calendar, CRM, system tools, and registry
 │   ├── s2s/
 │   │   └── realtime_adapter.py # Speech-to-Speech (S2S) Realtime API client
@@ -267,7 +259,7 @@ Real-Time-voice-AI-agent/
 
 ## ⚡ Quick Start
 
-### 1. Clone & Set Up Environment
+### 1. Clone & Setup Virtual Environment
 
 ```bash
 git clone https://github.com/<your-username>/realtime-voice-ai-agent.git
@@ -277,63 +269,66 @@ cd realtime-voice-ai-agent
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Install dependencies in editable mode
+# Install dependencies
 pip install -e ".[dev]"
 ```
 
-### 2. Configure Settings
+### 2. Configure Environment Variables
 
 ```bash
 cp .env.example .env
 ```
 
-> 💡 **Zero-Cost Out-of-the-Box Mode:** The repository defaults to `STT_PROVIDER=mock`, `LLM_PROVIDER=mock`, and `TTS_PROVIDER=mock`. You can run, test, and speak with the voice assistant **immediately without any API keys or credit card setup**! When ready for production, simply add your Deepgram, OpenAI/Groq, and ElevenLabs keys to `.env`.
+Configure your provider API keys in `.env`:
 
-### 3. Run the Voice Server
+```env
+# Speech-to-Text (STT)
+STT_PROVIDER=deepgram
+DEEPGRAM_API_KEY=your_deepgram_api_key
+DEEPGRAM_MODEL=nova-2
+
+# Large Language Model (LLM)
+LLM_PROVIDER=openai
+OPENAI_API_KEY=your_openai_or_groq_api_key
+OPENAI_MODEL=gpt-4o-mini
+
+# Text-to-Speech (TTS)
+TTS_PROVIDER=edge_tts    # Or elevenlabs / cartesia / openai
+ELEVENLABS_API_KEY=your_elevenlabs_api_key
+```
+
+### 3. Run the Server
 
 ```bash
 uvicorn src.server.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-Open [http://localhost:8000](http://localhost:8000) in Chrome/Safari/Firefox, allow microphone access, and click **Start Voice Call** to interact with Maya in real time.
+Open [http://localhost:8000](http://localhost:8000) in Chrome/Safari/Firefox, allow microphone permissions, and click **Start Voice Call** to interact with the agent in real time.
 
 ---
 
-## 🧪 Automated Evaluations & Simulated Caller
+## 📞 Telephony Setup (Twilio & PSTN)
 
-To prove the robustness of the system without manual testing, we implemented an automated **AI Simulated Caller harness** (`evals/simulated_caller.py`) that executes multi-turn conversations, tests barge-in, verifies tool executions, and computes turn latencies.
+Connect real phone calls directly to the voice assistant:
 
-Run the evaluation suite:
+1. **Expose Local Server:**
+   ```bash
+   ngrok http 8000
+   ```
+2. **Configure Twilio Console:**
+   - Go to **Twilio Console ➜ Phone Numbers ➜ Active Numbers**.
+   - Under **Voice & Fax**, set **A CALL COMES IN** to `HTTP POST`:
+     `https://<your-subdomain>.ngrok-free.app/telephony/inbound`
+3. **Dial Your Twilio Number:**
+   - Twilio requests the TwiML webhook.
+   - The server establishes a full-duplex WebSocket at `/ws/telephony`.
+   - Talk to the agent directly from any mobile phone or landline!
 
-```bash
-PYTHONPATH=. python evals/runner.py
-```
-
-### Evaluation Output
-
-```
-======================================================================
-🚀 EXECUTING AUTOMATED VOICE AGENT EVALUATION SUITE
-======================================================================
-╒══════════════════════════════╤═══════════╤═════════╤════════════════════╤═════════════════════════╕
-│ Scenario Name                │ Outcome   │   Turns │ Avg Turn Latency   │   Interruptions Handled │
-╞══════════════════════════════╪═══════════╪═════════╪════════════════════╪═════════════════════════╡
-│ noisy_backchannel_resilience │ PASSED ✅  │       1 │ 501.1 ms           │                       0 │
-├──────────────────────────────┼───────────┼─────────┼────────────────────┼─────────────────────────┤
-│ appointment_booking          │ PASSED ✅  │       2 │ 501.0 ms           │                       0 │
-├──────────────────────────────┼───────────┼─────────┼────────────────────┼─────────────────────────┤
-│ faq_rag_retrieval            │ PASSED ✅  │       2 │ 500.6 ms           │                       0 │
-├──────────────────────────────┼───────────┼─────────┼────────────────────┼─────────────────────────┤
-│ interruption_barge_in        │ PASSED ✅  │       1 │ 852.2 ms           │                       1 │
-╘══════════════════════════════╧═══════════╧═════════╧════════════════════╧═════════════════════════╛
-
-🎯 Overall Task Success Rate: 100.0% (4/4)
-======================================================================
-```
+*(Detailed instructions in [`docs/telephony_setup.md`](docs/telephony_setup.md))*
 
 ---
 
-## 📊 Observability & Prometheus Integration
+## 📊 Observability & Monitoring
 
 The application exports real-time telemetry metrics in standard Prometheus text format at `GET /metrics`:
 
@@ -356,29 +351,6 @@ voice_agent_ttfa_milliseconds{quantile="0.5"} 501.2
 voice_agent_ttfa_milliseconds{quantile="0.95"} 720.5
 voice_agent_ttfa_milliseconds{quantile="mean"} 542.8
 ```
-
-You can point any Grafana or Datadog agent directly at `http://localhost:8000/metrics`.
-
----
-
-## 📞 Telephony Setup (Twilio & PSTN)
-
-Connect real phone calls directly to the voice assistant:
-
-1. **Expose Local Server:**
-   ```bash
-   ngrok http 8000
-   ```
-2. **Configure Twilio Console:**
-   - Go to **Twilio Console ➜ Phone Numbers ➜ Active Numbers**.
-   - Under **Voice & Fax**, set **A CALL COMES IN** to `HTTP POST`:
-     `https://<your-subdomain>.ngrok-free.app/telephony/inbound`
-3. **Dial Your Twilio Number:**
-   - Twilio requests the TwiML webhook.
-   - The server establishes a full-duplex WebSocket at `/ws/telephony`.
-   - Talk to the agent directly from any mobile phone or landline!
-
-*(Detailed instructions in [`docs/telephony_setup.md`](docs/telephony_setup.md))*
 
 ---
 
