@@ -1,0 +1,17 @@
+{
+  "scenario_name": "appointment_booking",
+  "description": "Caller books an appointment with Dr. Sharma for tomorrow afternoon.",
+  "expected_tools": ["check_availability", "book_appointment"],
+  "turns": [
+    {
+      "caller_utterance": "Hi, I need to see Dr. Sharma tomorrow in the afternoon.",
+      "expected_agent_intent": "check_availability",
+      "expected_keywords": ["slot", "sharma"]
+    },
+    {
+      "caller_utterance": "Three PM sounds great. My name is Vikram Malhotra.",
+      "expected_agent_intent": "book_appointment",
+      "expected_keywords": ["confirmed", "booking"]
+    }
+  ]
+}

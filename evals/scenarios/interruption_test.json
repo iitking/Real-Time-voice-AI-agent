@@ -1,0 +1,13 @@
+{
+  "scenario_name": "interruption_barge_in",
+  "description": "Tests barge-in interruption while the agent is speaking.",
+  "expected_tools": [],
+  "turns": [
+    {
+      "caller_utterance": "Can you give me all details about Apex clinic?",
+      "expected_agent_intent": "clinic_overview",
+      "interrupt_after_ms": 350,
+      "interruption_utterance": "Wait, sorry to cut in, what is your direct phone number?"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scenario_name": "faq_rag_retrieval",
+  "description": "Tests retrieval of clinic fees, timings, and policies from the vector knowledge base.",
+  "expected_tools": ["search_knowledge_base"],
+  "turns": [
+    {
+      "caller_utterance": "What are your consultation fees?",
+      "expected_agent_intent": "search_knowledge_base",
+      "expected_keywords": ["fifty", "dollars", "consultation", "ninety"]
+    },
+    {
+      "caller_utterance": "What are your clinic hours on weekdays?",
+      "expected_agent_intent": "search_knowledge_base",
+      "expected_keywords": ["9", "7", "monday", "saturday"]
+    }
+  ]
+}

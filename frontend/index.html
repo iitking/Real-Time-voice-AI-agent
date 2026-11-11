@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎙️ Real-Time Voice AI Agent | Apex Clinic</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-icon">🎙️</div>
+        <div>
+          <h1>Voice AI Agent</h1>
+          <span class="subtitle">Apex Health Clinic • Streaming &amp; Barge-In</span>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div id="connectionStatus" class="status-chip disconnected">Disconnected</div>
+        <div id="stateBadge" class="status-chip state-idle">IDLE</div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <main class="main-grid">
+      <!-- Left Column: Voice Orb, Audio Visualizer, and Controls -->
+      <section class="visualizer-card">
+        <div class="orb-container">
+          <canvas id="visualizerCanvas" width="340" height="340"></canvas>
+          <div class="orb-center-glow" id="orbGlow"></div>
+          <div class="orb-label" id="orbStateText">Tap Start to Talk</div>
+        </div>
+
+        <!-- Latency Metrics Panel -->
+        <div class="latency-metrics-panel">
+          <div class="latency-header">
+            <span>Latency Budget (<span class="budget-target">800ms</span>)</span>
+            <span id="budgetStatus" class="budget-badge-pill green">Optimal</span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-title">TTFA (Total)</span>
+              <span class="metric-val" id="metricTtfa">-- ms</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-title">STT Delay</span>
+              <span class="metric-val" id="metricStt">-- ms</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-title">LLM TTFT</span>
+              <span class="metric-val" id="metricLlm">-- ms</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-title">TTS TTFB</span>
+              <span class="metric-val" id="metricTts">-- ms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voice Interaction Controls -->
+        <div class="controls-toolbar">
+          <button id="toggleCallBtn" class="primary-btn call-start">
+            <span class="btn-icon">📞</span>
+            <span id="callBtnText">Start Voice Call</span>
+          </button>
+
+          <button id="interruptBtn" class="secondary-btn" title="Simulate Barge-in Interruption">
+            <span>⚡ Barge-In Stop</span>
+          </button>
+        </div>
+
+        <!-- Mode Toggles & Options -->
+        <div class="settings-row">
+          <label class="toggle-switch">
+            <input type="checkbox" id="handsFreeToggle" checked />
+            <span class="slider"></span>
+            <span class="toggle-text">Hands-Free (VAD)</span>
+          </label>
+
+          <button id="pushToTalkBtn" class="ptt-btn hidden" disabled>
+            Hold Space to Talk
+          </button>
+        </div>
+
+        <!-- Quick Demo Query Pills -->
+        <div class="quick-prompts">
+          <div class="quick-title">Quick Voice Scenarios:</div>
+          <div class="pills-container">
+            <button class="pill" data-prompt="Hi, I want to book an appointment with Dr. Sharma tomorrow at 3 PM.">📅 Book with Dr. Sharma</button>
+            <button class="pill" data-prompt="What are the consultation fees and clinic timings?">💰 Fees &amp; Timings</button>
+            <button class="pill" data-prompt="Do you accept cashless insurance policies?">🏥 Insurance Accepted</button>
+            <button class="pill" data-prompt="Namaste Maya, kal sham ko Dr. Sharma se milna hai.">🇮🇳 Hinglish Consultation</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Live Transcript & Live Bookings -->
+      <section class="transcript-card">
+        <div class="transcript-header">
+          <div class="tabs">
+            <button class="tab-btn active" id="tabTranscript">Live Transcript</button>
+            <button class="tab-btn" id="tabAppointments">Bookings (<span id="aptCount">0</span>)</button>
+          </div>
+          <button id="clearChatBtn" class="icon-btn" title="Clear chat history">🗑️</button>
+        </div>
+
+        <!-- Transcript Messages View -->
+        <div class="messages-container" id="messagesContainer">
+          <div class="system-welcome">
+            <div class="welcome-icon">🏥</div>
+            <h3>Apex Health Clinic Reception</h3>
+            <p>Welcome! Speak into your microphone to talk to Maya in real-time. Notice the &lt;800ms latency and instantaneous barge-in when you interrupt.</p>
+          </div>
+        </div>
+
+        <!-- Interim Speech Indicator -->
+        <div class="interim-preview hidden" id="interimPreview">
+          <span class="interim-dot"></span>
+          <span id="interimText">Listening...</span>
+        </div>
+
+        <!-- Appointments View (Hidden by default) -->
+        <div class="appointments-container hidden" id="appointmentsContainer">
+          <div class="empty-apts" id="emptyAptsNotice">No appointments scheduled yet.</div>
+          <div class="apts-list" id="aptsList"></div>
+        </div>
+
+        <!-- Fallback Text Input (Push to Talk / Type) -->
+        <div class="text-input-bar">
+          <input type="text" id="manualTextInput" placeholder="Type a message or speak into mic..." />
+          <button id="sendTextBtn" class="send-btn">Send</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Stats -->
+    <footer class="footer-bar">
+      <span>Architecture: <strong id="archBadge">Cascade (STT ➜ LLM ➜ TTS)</strong></span>
+      <span>VAD: <strong>Silero + Adaptive Energy</strong></span>
+      <span>Sample Rate: <strong>16 kHz Linear PCM</strong></span>
+      <span>Telephony: <a href="/telephony/inbound" target="_blank">Twilio SIP Endpoint</a></span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "scenario_name": "noisy_backchannel_resilience",
+  "description": "Tests that caller backchannel utterances ('uh-huh', 'haan', 'okay') do not trigger false barge-in.",
+  "expected_tools": [],
+  "turns": [
+    {
+      "caller_utterance": "Tell me about your cardiology department.",
+      "backchannel_during_speech": "uh-huh",
+      "expected_agent_continuation": true
+    }
+  ]
+}
