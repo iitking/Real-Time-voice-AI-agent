@@ -49,3 +49,5 @@ class TurnLatencyMetrics:
             "target_ms": settings.TARGET_TTFA_MS,
             "budget_met": self.ttfa_ms <= settings.TARGET_TTFA_MS if self.ttfa_ms > 0 else True
         }
+
+# Metrics latency v2
