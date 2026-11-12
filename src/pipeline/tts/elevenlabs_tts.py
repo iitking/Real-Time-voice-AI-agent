@@ -88,3 +88,5 @@ class ElevenLabsTTS(BaseTTS):
 
         except Exception as e:
             logger.error(f"ElevenLabs streaming exception: {e}")
+
+# ElevenLabs websocket stream
