@@ -45,3 +45,5 @@ class EdgeTTSAdapter(BaseTTS):
 
         except Exception as e:
             logger.error(f"Edge-TTS synthesis error: {e}")
+
+# Edge-TTS SSML support
