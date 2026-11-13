@@ -83,3 +83,5 @@ class CartesiaTTS(BaseTTS):
 
         except Exception as e:
             logger.error(f"Cartesia streaming error: {e}")
+
+# Cartesia latency optimisation
