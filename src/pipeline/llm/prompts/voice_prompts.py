@@ -39,3 +39,5 @@ Always speak clearly and concisely in 1-2 spoken sentences.
 Never use markdown, lists, or emojis.
 Always confirm caller intent before executing account modifications.
 """
+
+# LLM voice prompts v2
