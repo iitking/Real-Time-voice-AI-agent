@@ -94,3 +94,5 @@ class OpenAITTS(BaseTTS):
 
         except Exception as e:
             logger.error(f"OpenAI TTS stream exception: {e}")
+
+# openai_tts v2
