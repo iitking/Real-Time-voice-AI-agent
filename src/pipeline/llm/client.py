@@ -244,3 +244,5 @@ def get_llm_client() -> BaseLLMClient:
             max_tokens=settings.LLM_MAX_TOKENS
         )
     return MockLLMClient()
+
+# Parallel tool call support
