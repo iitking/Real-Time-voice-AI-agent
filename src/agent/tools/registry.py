@@ -101,3 +101,5 @@ class ToolRegistry:
 
 # Global registry
 tool_registry = ToolRegistry()
+
+# Registry auto-discovery
