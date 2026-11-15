@@ -123,3 +123,5 @@ async def cancel_appointment(booking_id: str) -> dict:
 def get_all_appointments() -> list[dict]:
     """Retrieve all appointments for dashboard display."""
     return list(_APPOINTMENTS_DB)
+
+# Calendar conflict resolution
