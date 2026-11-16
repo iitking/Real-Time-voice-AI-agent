@@ -168,3 +168,5 @@ async def search_knowledge_base(query: str) -> dict:
         "found": False,
         "message": "I could not find specific clinic information for that inquiry."
     }
+
+# RAG stop-word filter
