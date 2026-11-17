@@ -45,3 +45,5 @@ def test_frontend_index_serving(client):
     response = client.get("/")
     assert response.status_code == 200
     assert "Voice AI Agent" in response.text
+
+# Server test coverage v2
