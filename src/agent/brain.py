@@ -164,3 +164,5 @@ class AgentBrain:
             self.is_processing = False
 
         return full_assistant_reply
+
+# Brain async event loop
