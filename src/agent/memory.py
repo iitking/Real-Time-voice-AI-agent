@@ -79,3 +79,5 @@ class ConversationMemory:
                 else:
                     self.summary_of_earlier_turns = compressed
             logger.debug("Trimmed older dialogue turns into memory summary.", session_id=self.session_id)
+
+# Memory token budget
