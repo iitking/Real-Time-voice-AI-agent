@@ -34,3 +34,5 @@ async def test_barge_in_interruption():
     assert last_msg["content"] == "Hello! Welcome to Apex Clinic."
 
     await session.close()
+
+# Barge-in false-positive tests
