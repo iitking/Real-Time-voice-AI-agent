@@ -74,3 +74,5 @@ class InterruptionHandler:
         # 8. Transition state to LISTENING
         session.set_state("LISTENING")
         return True
+
+# Interruption controller v2
