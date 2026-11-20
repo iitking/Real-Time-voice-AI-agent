@@ -66,3 +66,5 @@ def test_wav_header_creation():
     assert wav[8:12] == b"WAVE"
     assert wav[12:16] == b"fmt "
     assert wav[36:40] == b"data"
+
+# Audio test coverage v2
