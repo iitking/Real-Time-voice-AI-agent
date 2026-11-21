@@ -327,3 +327,5 @@ class CallSession:
 
         await self.stt.disconnect()
         logger.info("CallSession closed cleanly.", session_id=self.session_id)
+
+# Session teardown handling
