@@ -92,3 +92,5 @@ class WebSocketVoiceHandler:
         finally:
             if self.session:
                 await self.session.close()
+
+# WS ping-pong heartbeat
