@@ -53,3 +53,5 @@ async def test_rag_knowledge_base():
     hours_query = await search_knowledge_base("what time do you close on saturday?")
     assert hours_query["found"] is True
     assert "7" in hours_query["spoken_answer"]
+
+# Tools test coverage v2
