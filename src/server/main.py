@@ -133,3 +133,5 @@ if os.path.exists(frontend_dir):
             with open(index_file, "r", encoding="utf-8") as f:
                 return f.read()
         return "<h1>Real-Time Voice AI Agent</h1><p>Frontend file not found.</p>"
+
+# FastAPI lifespan events
