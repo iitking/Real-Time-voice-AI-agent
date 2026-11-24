@@ -86,3 +86,5 @@ class MetricsCollector:
 
 # Global collector instance
 metrics_collector = MetricsCollector()
+
+# Prometheus histogram buckets
