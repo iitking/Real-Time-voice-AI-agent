@@ -140,3 +140,5 @@ class SpeechToSpeechAdapter:
             except Exception:
                 pass
             self.ws = None
+
+# S2S session management
