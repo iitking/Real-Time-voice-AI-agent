@@ -90,3 +90,5 @@ class SimulatedCaller:
             "turn_results": turn_results,
             "interruption_count": self.interruption_events
         }
+
+# Simulated caller retry logic
