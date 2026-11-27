@@ -38,3 +38,5 @@ To achieve human-like conversational responsiveness, Time-To-First-Audio (TTFA) 
 
 6. **History Windowing & Compression**
    Older dialogue turns are continuously compressed into a concise summary to keep the LLM context prompt light (<1000 tokens), preserving sub-200ms TTFT.
+
+# Tuning guide for VAD delay
