@@ -90,3 +90,5 @@ Caller                 VoiceServer                   LLM/TTS
   │ (speaker mutes instantly│                           │
   │  and enters LISTENING)  │                           │
 ```
+
+# Architecture diagram updated
