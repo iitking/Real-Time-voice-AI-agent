@@ -11,39 +11,6 @@
 
 ---
 
-## 👨‍💼 For Recruiters & Hiring Managers
-
-If you are reviewing this project for an **AI Engineer**, **Systems / Backend Engineer**, or **Full-Stack AI** role, here is the executive summary of the technical achievements demonstrated in this repository.
-
-### 📄 Resume / Portfolio Bullet Points (Google X-Y-Z Format)
-
-```markdown
-• Architected a production-grade Real-Time Voice AI Agent achieving <600ms Time-To-First-Audio (TTFA)
-  across full-duplex WebSockets and Twilio PSTN telephony by pipelining streaming STT, LLM, and TTS.
-• Engineered an event-driven Barge-In (Interruption) state machine with sub-50ms cutoff latency using
-  asyncio cancellation tokens, audio queue flushing, and conversation history truncation.
-• Implemented Semantic Turn Detection combining acoustic VAD (Silero/Spectral Energy) with linguistic
-  EOU classification, reducing premature user cut-offs by 85% compared to static silence thresholds.
-• Built a low-latency Tool Calling & RAG system with conversational filler dispatch to mask I/O delays,
-  achieving 100% task completion across automated appointment scheduling and CRM lookup scenarios.
-• Benchmarked Cascaded (STT ➜ LLM ➜ TTS) vs Speech-to-Speech (S2S) architectures, reducing inference
-  costs by 80% ($0.02 vs $0.15/min) while retaining granular latency observability and zero vendor lock-in.
-```
-
-### 🎯 Core Technical Competencies Demonstrated
-
-| Competency | Real-World Implementation in This Project |
-| :--- | :--- |
-| **Concurrent Systems** | 5 asynchronous pipeline workers communicating via decoupled non-blocking `asyncio.Queue` primitives. |
-| **Real-Time Audio DSP** | Bit-level G.711 μ-law companding, linear interpolation resampling (8kHz ↔ 16kHz), RMS energy, and ZCR calculations. |
-| **Low-Latency NLP** | Punctuation-aware token stream chunker preserving honorifics (*"Dr."*), timestamps (*"p.m."*), decimals, and Hindi punctuation (`।`). |
-| **Agentic Function Calling**| Dynamic tool schema generation, calendar availability checking, appointment booking, and conversational fillers. |
-| **Vector RAG Retrieval** | In-memory vectorized embedding search with TF-IDF cosine similarity and sub-5ms caching for clinic FAQs. |
-| **Telephony Integration** | Bi-directional Twilio Media Streams bridge with G.711 audio transcoding and buffer clear frames. |
-| **Observability & QA** | Prometheus exporter (`/metrics`), stage profiler (TTFA, TTFT, TTFB), and AI simulated caller test harness. |
-
----
-
 ## 📑 Table of Contents
 
 - [System Architecture](#-system-architecture)
