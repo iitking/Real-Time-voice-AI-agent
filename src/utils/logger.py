@@ -55,3 +55,5 @@ class VoiceLogger:
 
 
 logger = VoiceLogger()
+
+# Logger v2
