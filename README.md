@@ -426,3 +426,5 @@ Designed and built for production real-time conversational AI applications.
 <div align="center">
   <sub>Made with ❤️ by <a href="https://github.com/iitking">Nivesh Kumar Meena</a> · © 2026 · MIT License</sub>
 </div>
+
+# Author section added
